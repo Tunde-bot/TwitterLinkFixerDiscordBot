@@ -17,20 +17,37 @@ async def on_ready():
 
 @client.event
 async def on_message(message):
-    username = str(message.author).split("#")[0]
+    senderUsername = str(message.author).split("#")[0]
     channel = str(message.channel.name)
     user_message = str(message.content)
 
-    print(f'Message {user_message} by {username} on {channel}')
+    print(f'Message {user_message} by {senderUsername} on {channel}')
 
     if message.author == client.user:
         return
 
+
     if channel == "general":
+        #attempt to reuse existing webhook to avoid hitting channel limits
+        webhooks = await message.channel.webhooks()
+        webhook = discord.utils.get(webhooks, name="ImpersonatorHook")
+
+        #create new webhook if none have been created
+        if webhook is None:
+            webhook = await message.channel.create_webhook(name="ImpersonatorHook")
+
         if "//x.com" in user_message or "//twitter.com" in user_message:
-            await message.channel.send(user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com"))
+            await webhook.send(
+                content=user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com"),
+                username=senderUsername,
+                avatar_url=message.author.display_avatar.url
+            )
             return
         elif "//www.instagram.com" in user_message or "//instagram.com" in user_message:
-            await message.channel.send(user_message.replace("instagram.com", "oginstagram.com"))
+            await webhook.send(
+                content=user_message.replace("instagram.com", "oginstagram.com"),
+                username=senderUsername,
+                avatar_url=message.author.display_avatar.url
+            )
 
 client.run(token)
