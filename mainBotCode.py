@@ -1,5 +1,4 @@
 import discord
-import re
 from os import environ
 from dotenv import load_dotenv
 
