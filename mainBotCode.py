@@ -39,21 +39,43 @@ async def on_message(message):
         if "//x.com" in user_message or "//twitter.com" in user_message:
             await message.delete()
             fixlink = user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com")
-            tracker = fixlink.partition("?")[2].split(maxsplit=1)[0]
-            print("Tracker grabbed!" + tracker)
-            print("Everything AFTER tracker: " + fixlink.partition(tracker)[2])
-            await webhook.send(
-                content=fixlink.partition(tracker)[0] + " " + fixlink.partition(tracker)[2],
-                username=senderUsername,
-                avatar_url=message.author.display_avatar.url
-            )
+            linkAndTracker = fixlink.partition("?")[2].split(maxsplit=1)
+            if len(linkAndTracker) == 0:
+                tracker = ""
+            else :
+                tracker = fixlink.partition("?")[2].split(maxsplit=1)[0]
+            if tracker == "":
+                await webhook.send(
+                    content=fixlink,
+                    username=senderUsername,
+                    avatar_url=message.author.display_avatar.url
+                )
+            else:
+                await webhook.send(
+                    content=fixlink.partition(tracker)[0] + " " + fixlink.partition(tracker)[2],
+                    username=senderUsername,
+                    avatar_url=message.author.display_avatar.url
+                )
             return
         elif "//www.instagram.com" in user_message or "//instagram.com" in user_message:
             await message.delete()
-            await webhook.send(
-                content=user_message.replace("instagram.com", "oginstagram.com").partition("?")[0] + " " + user_message.replace("instagram.com", "oginstagram.com").partition(string.whitespace)[2],
-                username=senderUsername,
-                avatar_url=message.author.display_avatar.url
-            )
+            fixlink = user_message.replace("instagram.com", "oginstagram.com")
+            linkAndTracker = fixlink.partition("?")[2].split(maxsplit=1)
+            if len(linkAndTracker) == 0:
+                tracker = ""
+            else:
+                tracker = fixlink.partition("?")[2].split(maxsplit=1)[0]
+            if tracker == "":
+                await webhook.send(
+                    content=fixlink,
+                    username=senderUsername,
+                    avatar_url=message.author.display_avatar.url
+                )
+            else:
+                await webhook.send(
+                    content=fixlink.partition(tracker)[0] + " " + fixlink.partition(tracker)[2],
+                    username=senderUsername,
+                    avatar_url=message.author.display_avatar.url
+                )
 
 client.run(token)
