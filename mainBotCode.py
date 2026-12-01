@@ -1,4 +1,5 @@
 import discord
+import re
 from os import environ
 from dotenv import load_dotenv
 
@@ -37,15 +38,21 @@ async def on_message(message):
             webhook = await message.channel.create_webhook(name="ImpersonatorHook")
 
         if "//x.com" in user_message or "//twitter.com" in user_message:
+            await message.delete()
+            fixlink = user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com")
+            tracker = fixlink.partition("?")[2].split(maxsplit=1)[0]
+            print("Tracker grabbed!" + tracker)
+            print("Everything AFTER tracker: " + fixlink.partition(tracker)[2])
             await webhook.send(
-                content=user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com"),
+                content=fixlink.partition(tracker)[0] + " " + fixlink.partition(tracker)[2],
                 username=senderUsername,
                 avatar_url=message.author.display_avatar.url
             )
             return
         elif "//www.instagram.com" in user_message or "//instagram.com" in user_message:
+            await message.delete()
             await webhook.send(
-                content=user_message.replace("instagram.com", "oginstagram.com"),
+                content=user_message.replace("instagram.com", "oginstagram.com").partition("?")[0] + " " + user_message.replace("instagram.com", "oginstagram.com").partition(string.whitespace)[2],
                 username=senderUsername,
                 avatar_url=message.author.display_avatar.url
             )
