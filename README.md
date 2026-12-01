@@ -23,22 +23,17 @@ Using the discord.py library, reads any message in the channel named "#general" 
 ## Tech Stack
 
 - **Language:** Python
-- **Libraries:** Discord.py
+- **Libraries:** Discord.py, os.py, dotenv.py
 - **External tools:** 
 
 ## Setup
+Follow instructions using following install link for a server you have ownership permissions in
+https://discord.com/oauth2/authorize?client_id=1577053146092544181
 
-```bash
-git clone https://github.com/you/your-project
-cd your-project
-./install.sh   # or whatever
-```
 
 ## Usage
+While the bot is running, it will passively correct the messages in any channel named "#general" in any server it is in
 
-```bash
-./backup.sh ~/Documents
-```
 
 ## Roadmap
 
