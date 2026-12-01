@@ -16,7 +16,7 @@ or just copy from the search bar if you're on a browser for twitter, but those a
 
 ## How It Works
 
-Views message for twitter link with faulty aspects and amends as necessary.
+Using the discord.py library, reads any message in the channel named "#general" and if it contains //x.com, //twitter.com, or //instagram.com, the link is replaced with a respective embed fixer and the next question mark to the next space in the message is removed.
 
 ![System diagram](TwitterLinkDiscordFixer.drawio.png))
 
