@@ -1,5 +1,5 @@
 import discord
-import os
+from os import environ
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -9,7 +9,7 @@ intents.message_content = True
 
 client = discord.Client(intents=intents)
 
-token = os.getenv('TOKEN')
+token = environ["TOKEN"]
 
 @client.event
 async def on_ready():
@@ -26,11 +26,11 @@ async def on_message(message):
     if message.author == client.user:
         return
 
-    if channel == "random":
-        if user_message.lower() == "hello" or user_message.lower() == "hi":
-            await message.channel.send(f'Hello {username}')
+    if channel == "general":
+        if "https://x.com" in user_message:
+            await message.channel.send(user_message.replace("x.com", "fixupx.com"))
             return
-        elif user_message.lower() == "bye":
-            await message.channel.send(f'Bye {username}')
+        elif "https://www.instagram.com" in user_message:
+            await message.channel.send(user_message.replace("instagram.com", "oginstagram.com"))
 
 client.run(token)
