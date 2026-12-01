@@ -27,10 +27,10 @@ async def on_message(message):
         return
 
     if channel == "general":
-        if "https://x.com" in user_message:
-            await message.channel.send(user_message.replace("x.com", "fixupx.com"))
+        if "//x.com" in user_message or "//twitter.com" in user_message:
+            await message.channel.send(user_message.replace("x.com", "fixupx.com").replace("twitter.com", "fixupx.com"))
             return
-        elif "https://www.instagram.com" in user_message:
+        elif "//www.instagram.com" in user_message or "//instagram.com" in user_message:
             await message.channel.send(user_message.replace("instagram.com", "oginstagram.com"))
 
 client.run(token)
